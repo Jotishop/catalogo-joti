@@ -1,6 +1,6 @@
 {
   "name": "JOTI.style - Uniformes Corporativos & Camisetas Personalizadas",
-  "description": "Catálogo comercial e calculadora de orçamentos de camisetas para uniformes empresariais em Itajaí/SC. Estamparia profissional, tecidos poliéster e algodão, pedido mínimo 10 peças.",
+  "description": "Portfólio comercial e simulador de orçamento de camisetas personalizadas para uniformização empresarial em Itajaí/SC, com envio para todo o Brasil.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

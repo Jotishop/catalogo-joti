@@ -1,211 +1,183 @@
-import React, { useState } from 'react';
-import { CATALOG_COLORS, ColorItem, COLOR_STUDIO_PHOTOS } from '../data/catalog';
-import { DuoModelsMockup } from './DuoModelsMockup';
-import { Check, ShieldCheck, ArrowRight, Sparkles } from 'lucide-react';
+import React from 'react';
+import {
+  CATALOG_COLORS,
+  FABRICS,
+  FabricId,
+  getColorImagePath,
+} from '../data/catalog';
+import { PhotoSlot } from './PhotoSlot';
+import { ArrowRight, Check } from 'lucide-react';
 
-export const ColorPalette: React.FC = () => {
-  // Inicializa na cor 11 Lilás para destacar o piloto de fotografia real de estúdio
-  const [selectedColor, setSelectedColor] = useState<ColorItem>(
-    CATALOG_COLORS.find((c) => c.code === '11') || CATALOG_COLORS[0]
-  );
-  const [activeModelTab, setActiveModelTab] = useState<'m1' | 'm2'>('m1');
+interface ColorPaletteProps {
+  selectedColorCode: string;
+  selectedFabric: FabricId;
+  onSelectColor: (code: string) => void;
+  onSelectFabric: (fabric: FabricId) => void;
+  onGoToSimulator: () => void;
+}
 
-  const hasDedicatedPhoto = Boolean(COLOR_STUDIO_PHOTOS[selectedColor.code]);
-
-  const inkText =
-    selectedColor.textColor === 'light' || selectedColor.isDark
-      ? 'Tinta DTF Branca (Alto Contraste)'
-      : 'Tinta DTF Escura (Grafite / Preto)';
+export const ColorPalette: React.FC<ColorPaletteProps> = ({
+  selectedColorCode,
+  selectedFabric,
+  onSelectColor,
+  onSelectFabric,
+  onGoToSimulator,
+}) => {
+  const activeColor =
+    CATALOG_COLORS.find((c) => c.code === selectedColorCode) ?? CATALOG_COLORS[0];
+  const activeFabric = FABRICS.find((f) => f.id === selectedFabric) ?? FABRICS[0];
+  const activePhotoPath = getColorImagePath(selectedFabric, activeColor);
 
   return (
-    <section id="cores" className="py-14 sm:py-20 bg-white border-b border-slate-200">
+    <section id="cores" className="py-16 sm:py-24 bg-white border-b border-slate-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        {/* Cabeçalho da Seção */}
-        <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-700 bg-slate-100 px-3 py-1.5 rounded border border-slate-300">
-            Etapa 03 • Cartela Oficial &amp; Simulação Visual
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wide text-[#1E3A5F] mb-2">
+              Cartela Oficial
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-950 tracking-tight text-balance">
+              22 cores disponíveis em Poliéster e Algodão.
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Alterne o tecido e selecione qualquer tonalidade abaixo para consultar a referência visual da camiseta e pré-configurar o simulador.
+            </p>
           </div>
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 mt-3 tracking-tight">
-            22 Cores Oficiais com Visualização em Pessoas Reais
-          </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-2.5 leading-relaxed">
-            Selecione qualquer cor da cartela para visualizar a aplicação nas peças vestidas por modelos adultos (frente e costas lado a lado). Sem distorção de pele, fundo ou proporções do produto.
-          </p>
+
+          {/* Seletor de tecido para pré-visualização da cor */}
+          <div className="inline-flex items-center p-1 bg-slate-100 rounded-lg border border-slate-200 self-start md:self-auto shrink-0">
+            {FABRICS.map((f) => {
+              const active = selectedFabric === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => onSelectFabric(f.id)}
+                  aria-pressed={active}
+                  className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? 'bg-[#0F172A] text-white'
+                      : 'text-slate-600 hover:text-slate-950'
+                  }`}
+                >
+                  {f.name}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Grade Principal: Seletor de Cores à Esquerda + Palco Fotográfico à Direita */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* COLUNA ESQUERDA: CARTELA DAS 22 CORES OFICIAIS */}
-          <div className="lg:col-span-5 bg-slate-50 p-5 sm:p-6 rounded-2xl border border-slate-300 shadow-xs space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-slate-800">
-                Cartela de Cores ({CATALOG_COLORS.length} opções):
-              </span>
-              <span className="text-xs font-semibold text-slate-600 bg-white px-2.5 py-1 rounded border border-slate-200">
-                Mesmo valor unitário
-              </span>
-            </div>
-
-            {/* Grade Responsiva das 22 Cores */}
-            <div className="grid grid-cols-2 sm:grid-cols-2 gap-2 max-h-[520px] overflow-y-auto pr-1">
+          {/* Grade das 22 Cores */}
+          <div className="lg:col-span-8 bg-slate-50 p-5 sm:p-6 rounded-xl border border-slate-200">
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3">
               {CATALOG_COLORS.map((color) => {
-                const isSelected = selectedColor.code === color.code;
-                const isPilot = color.code === '11';
+                const isSelected = color.code === selectedColorCode;
+                const isWhite = color.hex.toUpperCase() === '#FFFFFF';
 
                 return (
                   <button
                     key={color.code}
                     type="button"
-                    onClick={() => setSelectedColor(color)}
-                    className={`flex items-center gap-2.5 p-2 rounded-xl text-left border-2 transition-all cursor-pointer ${
+                    onClick={() => onSelectColor(color.code)}
+                    aria-pressed={isSelected}
+                    className={`text-left p-2.5 rounded-lg border transition-colors flex flex-col gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#1E3A5F] ${
                       isSelected
-                        ? 'border-[#0B132B] bg-white shadow-xs'
-                        : 'border-slate-200 hover:border-slate-300 bg-white'
+                        ? 'bg-white border-[#1E3A5F] ring-1 ring-[#1E3A5F]'
+                        : 'bg-white border-slate-200 hover:border-slate-400'
                     }`}
                   >
-                    {/* Amostra física de cor */}
                     <div
-                      className="w-7 h-7 rounded-lg border border-black/15 shadow-inner shrink-0 flex items-center justify-center transition-transform"
+                      className={`w-full aspect-square rounded-md relative flex items-center justify-center ${
+                        isWhite ? 'border border-slate-300' : 'border border-black/10'
+                      }`}
                       style={{ backgroundColor: color.hex }}
                     >
                       {isSelected && (
-                        <Check
-                          className={`w-3.5 h-3.5 stroke-[3] ${
-                            color.isDark ? 'text-white' : 'text-slate-950'
+                        <span
+                          className={`w-6 h-6 rounded-full flex items-center justify-center ${
+                            color.isDark ? 'bg-white text-slate-950' : 'bg-slate-950 text-white'
                           }`}
-                        />
+                        >
+                          <Check className="w-3.5 h-3.5" />
+                        </span>
                       )}
                     </div>
 
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1">
-                        <span className="text-[10px] font-bold text-slate-500 leading-none">
-                          {color.code}
-                        </span>
-                        {isPilot && (
-                          <span className="text-[9px] font-extrabold text-[#0B132B] bg-purple-100 px-1 py-0.2 rounded leading-none">
-                            Foto Real
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-xs font-bold text-slate-900 truncate leading-tight mt-0.5">
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-mono text-slate-500 block">
+                        Cód. {color.code}
+                      </span>
+                      <span
+                        className="text-xs font-semibold text-slate-900 truncate block"
+                        title={color.name}
+                      >
                         {color.name}
-                      </div>
+                      </span>
                     </div>
                   </button>
                 );
               })}
             </div>
 
-            {/* Especificação da Tecnologia DTF Têxtil Digital */}
-            <div className="p-4 rounded-xl bg-white border border-slate-300 text-xs text-slate-700 space-y-2">
-              <div className="font-bold text-slate-950 flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[#0B132B]" />
-                Estamparia DTF (Direct to Film) Digital
-              </div>
-              <p className="leading-relaxed text-slate-600 text-[11px]">
-                A estampa é transferida digitalmente de forma vazada nas fibras, sem fundo branco em volta da arte. Toque macio, máxima resistência a lavagens industriais e cores fiéis à identidade da sua empresa.
+            <div className="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+              <p>
+                As tonalidades podem apresentar variações sutis conforme o lote da malha e a calibração da tela. A mescla de cores em um mesmo pedido é confirmada no atendimento.
               </p>
-              <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-1.5 text-[10px] font-bold text-slate-800">
-                <span className="bg-slate-100 px-2 py-0.5 rounded border border-slate-200">Sem fundo branco</span>
-                <span className="bg-slate-100 px-2 py-0.5 rounded border border-slate-200">Não racha nem craquela</span>
-                <span className="bg-slate-100 px-2 py-0.5 rounded border border-slate-200">Poliéster e Algodão</span>
-              </div>
+              <span className="font-mono text-slate-500 shrink-0 tabular-nums">
+                {CATALOG_COLORS.length} cores
+              </span>
             </div>
           </div>
 
-          {/* COLUNA DIREITA: PALCO FOTOGRÁFICO DE ESTÚDIO (2 MODELOS REAIS) */}
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-300 shadow-md overflow-hidden flex flex-col">
-            
-            {/* Topo do Palco: Informações da Cor e Alternador dos Modelos 1 e 2 */}
-            <div className="p-4 sm:p-5 bg-[#0B132B] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          {/* Pré-visualização da cor no tecido selecionado */}
+          <div className="lg:col-span-4 bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between">
+            <PhotoSlot
+              src={activePhotoPath}
+              alt={`Camiseta ${activeFabric.name} na cor ${activeColor.name} (Cód. ${activeColor.code})`}
+              aspectClass="aspect-[4/3]"
+              title={`${activeFabric.name} · Cód. ${activeColor.code} (${activeColor.name})`}
+              specLabel={`${activeFabric.name} · 4:3`}
+              expectedPath={`/public${activePhotoPath}`}
+            >
+              <div className="flex flex-col items-center gap-2 py-2">
+                <span
+                  className="w-16 h-16 rounded-lg border border-slate-300 shadow-xs"
+                  style={{ backgroundColor: activeColor.hex }}
+                  aria-hidden="true"
+                />
+                <span className="text-xs font-semibold text-slate-900 text-center">
+                  {activeFabric.name} · {activeColor.name}
+                </span>
+              </div>
+            </PhotoSlot>
+
+            <div className="p-5 space-y-4">
               <div className="flex items-center gap-3">
-                <div
-                  className="w-8 h-8 rounded-lg border-2 border-white/60 shadow-xs shrink-0"
-                  style={{ backgroundColor: selectedColor.hex }}
-                ></div>
-                <div>
-                  <div className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">
-                    Cor em Visualização
-                  </div>
-                  <div className="font-display text-base sm:text-lg font-bold text-white leading-tight">
-                    {selectedColor.code} - {selectedColor.name.toUpperCase()}
-                  </div>
+                <span
+                  className="w-8 h-8 rounded-md border border-slate-300 shrink-0"
+                  style={{ backgroundColor: activeColor.hex }}
+                  aria-hidden="true"
+                />
+                <div className="min-w-0">
+                  <span className="text-xs text-slate-500 block">
+                    Seleção atual ({activeFabric.name})
+                  </span>
+                  <strong className="text-sm font-bold text-slate-950 block truncate">
+                    Cód. {activeColor.code} · {activeColor.name}
+                  </strong>
                 </div>
               </div>
 
-              {/* Seletor Oficial: Modelo 1 (Só Peito) vs Modelo 2 (Peito + Costas) */}
-              <div className="flex items-center bg-slate-900 p-1 rounded-xl text-xs font-bold border border-slate-700">
-                <button
-                  type="button"
-                  onClick={() => setActiveModelTab('m1')}
-                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                    activeModelTab === 'm1'
-                      ? 'bg-white text-slate-950 font-black shadow-xs'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  Mod. 1 (Só Peito)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveModelTab('m2')}
-                  className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                    activeModelTab === 'm2'
-                      ? 'bg-white text-slate-950 font-black shadow-xs'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  Mod. 2 (Peito + Costas)
-                </button>
-              </div>
-            </div>
-
-            {/* Sub-barra de Status da Cor */}
-            <div className="px-4 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2">
-                <span className="text-[11px] font-bold text-slate-800 bg-white px-2.5 py-1 rounded border border-slate-200">
-                  {inkText}
-                </span>
-                {hasDedicatedPhoto && (
-                  <span className="text-[11px] font-bold text-[#0B132B] bg-purple-50 px-2.5 py-1 rounded border border-purple-200">
-                    Fotografia de Estúdio Dedicada
-                  </span>
-                )}
-              </div>
-
-              <span className="text-[11px] text-slate-600 font-medium">
-                Gabaritos oficiais: Peito 10×10 cm • Costas 25×17 cm
-              </span>
-            </div>
-
-            {/* ÁREA CENTRAL DO MOCKUP COM OS DOIS MODELOS REAIS */}
-            <div className="p-4 sm:p-6 bg-slate-50 flex-1 flex flex-col justify-center">
-              <DuoModelsMockup
-                color={selectedColor}
-                model={activeModelTab}
-              />
-            </div>
-
-            {/* Rodapé do Palco com CTA direto para a Calculadora */}
-            <div className="p-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-600">
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#0B132B] shrink-0" />
-                <span>
-                  <strong>Garantia JOTI:</strong> Gola careca canelada, reforço ombro a ombro e bainha dupla.
-                </span>
-              </div>
-
-              <a
-                href="#calculadora"
-                className="font-bold text-[#0B132B] hover:text-blue-900 flex items-center gap-1 shrink-0 self-end sm:self-auto"
+              <button
+                type="button"
+                onClick={onGoToSimulator}
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 bg-[#0F172A] hover:bg-[#1E3A5F] text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
               >
-                Simular orçamento com esta cor e modelo
+                <span>Usar esta cor no simulador</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+              </button>
             </div>
-
           </div>
         </div>
       </div>

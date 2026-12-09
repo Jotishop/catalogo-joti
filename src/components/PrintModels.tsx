@@ -1,135 +1,246 @@
 import React from 'react';
-import { ASSETS } from '../assets';
+import { ModelId, PRINT_MODELS } from '../data/catalog';
+import { PhotoSlot } from './PhotoSlot';
 import { Check, ArrowRight } from 'lucide-react';
 
-export const PrintModels: React.FC = () => {
+interface PrintModelsProps {
+  selectedModel: ModelId;
+  onSelectModelForSimulator: (model: ModelId) => void;
+}
+
+const TechnicalGarmentDiagram: React.FC<{
+  side: 'front' | 'back';
+  hasPrint: boolean;
+  label: string;
+}> = ({ side, hasPrint, label }) => {
   return (
-    <section id="modelos" className="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
+    <div className="flex flex-col items-center gap-1.5">
+      <svg
+        viewBox="0 0 180 180"
+        className="w-28 h-28 sm:w-32 sm:h-32"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M 65 26 Q 90 38 115 26 L 138 34 L 164 58 L 148 76 L 132 62 L 132 154 L 48 154 L 48 62 L 32 76 L 16 58 L 42 34 Z"
+          fill="#FFFFFF"
+          stroke="#0F172A"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        {side === 'front' ? (
+          <path
+            d="M 65 26 Q 90 42 115 26"
+            stroke="#0F172A"
+            strokeWidth="1.6"
+            fill="none"
+          />
+        ) : (
+          <path
+            d="M 65 26 Q 90 31 115 26"
+            stroke="#0F172A"
+            strokeWidth="1.6"
+            fill="none"
+          />
+        )}
+
+        {/* Área da estampa no peito esquerdo (para vista frontal: lado direito do observador) */}
+        {side === 'front' && hasPrint && (
+          <g>
+            <rect
+              x="100"
+              y="56"
+              width="22"
+              height="22"
+              rx="2"
+              fill="#1E3A5F"
+              fillOpacity="0.14"
+              stroke="#1E3A5F"
+              strokeWidth="1.5"
+              strokeDasharray="3 2"
+            />
+            <text
+              x="111"
+              y="70"
+              textAnchor="middle"
+              fill="#0F172A"
+              fontSize="6.5"
+              fontWeight="700"
+            >
+              10×10
+            </text>
+          </g>
+        )}
+
+        {/* Área da estampa centralizada nas costas (Modelo 2) */}
+        {side === 'back' && hasPrint && (
+          <g>
+            <rect
+              x="64"
+              y="52"
+              width="52"
+              height="36"
+              rx="2"
+              fill="#1E3A5F"
+              fillOpacity="0.14"
+              stroke="#1E3A5F"
+              strokeWidth="1.5"
+              strokeDasharray="3 2"
+            />
+            <text
+              x="90"
+              y="73"
+              textAnchor="middle"
+              fill="#0F172A"
+              fontSize="7.5"
+              fontWeight="700"
+            >
+              25×17 cm
+            </text>
+          </g>
+        )}
+
+        {side === 'back' && !hasPrint && (
+          <text
+            x="90"
+            y="92"
+            textAnchor="middle"
+            fill="#64748B"
+            fontSize="8"
+            fontWeight="600"
+          >
+            COSTAS LISAS
+          </text>
+        )}
+      </svg>
+      <span className="text-[11px] font-medium text-slate-600">{label}</span>
+    </div>
+  );
+};
+
+export const PrintModels: React.FC<PrintModelsProps> = ({
+  selectedModel,
+  onSelectModelForSimulator,
+}) => {
+  return (
+    <section id="modelos" className="py-16 sm:py-24 bg-white border-b border-slate-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-slate-700 bg-white px-3 py-1 rounded border border-slate-300">
-            Etapa 02 • Posicionamento da Estampa
-          </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 mt-3">
-            Escolha o modelo de estampa da sua empresa
+        <div className="max-w-3xl mb-12 sm:mb-14">
+          <p className="text-xs font-semibold tracking-wide text-[#1E3A5F] mb-2">
+            Modelos Oficiais de Personalização
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-950 tracking-tight text-balance">
+            Dois modelos claros de aplicação para padronizar sua equipe.
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base mt-2">
-            Estampa em tecnologia DTF Têxtil Digital de alta definição e elasticidade. Cores vivas, toque macio, sem limite de cores e sem fundo branco indesejado.
+          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Compare as dimensões de referência de cada modelo nas vistas frontal e traseira e selecione a opção ideal no simulador.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Modelo 1 */}
-          <div className="bg-white border border-slate-300 rounded-2xl overflow-hidden hover:border-slate-400 transition-all flex flex-col justify-between shadow-sm">
-            <div>
-              <div className="relative aspect-square sm:aspect-[4/3] bg-slate-200 overflow-hidden">
-                <img
-                  src={ASSETS.modelo1}
-                  alt="Modelo 1 - Só frente 10x10cm no peito esquerdo usado por trabalhador"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute top-4 left-4 bg-slate-950 text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">
-                  Modelo 1 • Só Frente (10×10 cm)
-                </div>
-              </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+          {PRINT_MODELS.map((model) => {
+            const isSelected = selectedModel === model.id;
+            const isModel2 = model.id === 'm2';
 
-              <div className="p-6 sm:p-8 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-950">
-                    Modelo 1 — Só Frente
-                  </h3>
-                  <span className="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-800 rounded border border-slate-200">
-                    10 x 10 cm peito
-                  </span>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Estampa aplicada no peito esquerdo diretamente no tecido da camiseta. Costas completamente lisas. Discreto, elegante e ideal para portaria, recepção e escritório.
-                </p>
-
-                <div className="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-700">
-                  <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-[#0B132B] shrink-0 stroke-[2.5]" />
-                    <span><strong>Frente:</strong> Estampa no peito esquerdo (10 x 10 cm)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-[#0B132B] shrink-0 stroke-[2.5]" />
-                    <span><strong>Costas:</strong> Totalmente lisa (sem estampa)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-[#0B132B] shrink-0 stroke-[2.5]" />
-                    <span>Tinta com toque suave, não racha e não descola</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">A partir de R$ 29,90/peça</span>
-              <a
-                href="#calculadora"
-                className="text-xs font-bold text-[#0B132B] hover:text-blue-900 flex items-center gap-1"
+            return (
+              <div
+                key={model.id}
+                className={`bg-slate-50 border rounded-xl overflow-hidden flex flex-col justify-between transition-colors ${
+                  isSelected ? 'border-[#1E3A5F]' : 'border-slate-200'
+                }`}
               >
-                Simular este modelo <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
+                <div>
+                  {/* Par de vistas Frente e Costas preparadas para fotos oficiais */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 border-b border-slate-200 bg-white">
+                    <div className="border-b sm:border-b-0 sm:border-r border-slate-200">
+                      <PhotoSlot
+                        src={model.frontImagePath}
+                        alt={`${model.name} - vista frontal com logo 10x10 cm no peito esquerdo`}
+                        aspectClass="aspect-[4/3]"
+                        title="Vista Frontal"
+                        specLabel="Frente · 4:3"
+                        expectedPath={`/public${model.frontImagePath}`}
+                      >
+                        <TechnicalGarmentDiagram
+                          side="front"
+                          hasPrint={true}
+                          label="Peito esquerdo 10 × 10 cm"
+                        />
+                      </PhotoSlot>
+                    </div>
 
-          {/* Modelo 2 */}
-          <div className="bg-white border border-slate-300 rounded-2xl overflow-hidden hover:border-slate-400 transition-all flex flex-col justify-between shadow-sm">
-            <div>
-              <div className="relative aspect-square sm:aspect-[4/3] bg-slate-200 overflow-hidden">
-                <img
-                  src={ASSETS.modelo2}
-                  alt="Modelo 2 - Frente 10x10cm e Costas 25x17cm usado por trabalhador"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute top-4 left-4 bg-slate-950 text-white px-3 py-1 rounded text-xs font-bold uppercase tracking-wider">
-                  Modelo 2 • Frente + Costas (25×17 cm)
+                    <div>
+                      <PhotoSlot
+                        src={model.backImagePath}
+                        alt={`${model.name} - ${model.backSpec}`}
+                        aspectClass="aspect-[4/3]"
+                        title="Vista Traseira"
+                        specLabel="Costas · 4:3"
+                        expectedPath={`/public${model.backImagePath}`}
+                      >
+                        <TechnicalGarmentDiagram
+                          side="back"
+                          hasPrint={isModel2}
+                          label={isModel2 ? 'Costas 25 × 17 cm' : 'Costas totalmente lisas'}
+                        />
+                      </PhotoSlot>
+                    </div>
+                  </div>
+
+                  {/* Especificações do modelo */}
+                  <div className="p-6 sm:p-8 space-y-4">
+                    <div className="space-y-1 border-b border-slate-200 pb-4">
+                      <span className="text-xs font-semibold text-[#1E3A5F]">
+                        {model.codeLabel}
+                      </span>
+                      <h3 className="font-display text-xl sm:text-2xl font-bold text-slate-950">
+                        {model.name}
+                      </h3>
+                    </div>
+
+                    <p className="text-sm text-slate-600 leading-relaxed">{model.summary}</p>
+
+                    <ul className="space-y-2.5 pt-1 text-xs sm:text-sm text-slate-700">
+                      <li className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 text-[#1E3A5F] shrink-0 mt-0.5" />
+                        <span>
+                          <strong className="font-semibold text-slate-900">Frente:</strong>{' '}
+                          {model.frontSpec}
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 text-[#1E3A5F] shrink-0 mt-0.5" />
+                        <span>
+                          <strong className="font-semibold text-slate-900">Costas:</strong>{' '}
+                          {model.backSpec}
+                        </span>
+                      </li>
+                    </ul>
+
+                    <p className="text-xs text-slate-500 pt-1">
+                      <strong className="font-semibold text-slate-700">Indicação:</strong>{' '}
+                      {model.recommendedFor}
+                    </p>
+                  </div>
                 </div>
-              </div>
 
-              <div className="p-6 sm:p-8 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-display text-xl sm:text-2xl font-extrabold text-slate-950">
-                    Modelo 2 — Frente + Costas
-                  </h3>
-                  <span className="text-xs font-bold px-2.5 py-1 bg-slate-900 text-white rounded">
-                    25 x 17 cm nas costas
+                <div className="px-6 py-4 bg-white border-t border-slate-200 flex items-center justify-between gap-4">
+                  <span className="text-xs text-slate-500 font-medium">
+                    {isSelected ? 'Selecionado no simulador' : 'Disponível em poliéster e algodão'}
                   </span>
-                </div>
-
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Estampa no peito esquerdo (10 x 10 cm) somada à identificação ampla nas costas (25 x 17 cm). Aplicação em DTF nítida, sem remendo branco ou bordas plásticas indesejadas.
-                </p>
-
-                <div className="space-y-2 pt-2 border-t border-slate-100 text-xs text-slate-700">
-                  <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-[#0B132B] shrink-0 stroke-[2.5]" />
-                    <span><strong>Frente:</strong> Estampa no peito esquerdo (10 x 10 cm)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-[#0B132B] shrink-0 stroke-[2.5]" />
-                    <span><strong>Costas:</strong> Estampa horizontal nítida (25 x 17 cm)</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-[#0B132B] shrink-0 stroke-[2.5]" />
-                    <span>Alta visibilidade para armazéns, vigilância e logística</span>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onSelectModelForSimulator(model.id)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0F172A] hover:bg-[#1E3A5F] text-white text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span>Simular {model.codeLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
-            </div>
-
-            <div className="p-6 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-500">A partir de R$ 34,90/peça</span>
-              <a
-                href="#calculadora"
-                className="text-xs font-bold text-[#0B132B] hover:text-blue-900 flex items-center gap-1"
-              >
-                Simular este modelo <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,80 +1,82 @@
 import React from 'react';
-import { ASSETS } from '../assets';
-import { getWhatsAppUrl } from '../config/whatsapp';
-import { ArrowDown, Check, ArrowRight } from 'lucide-react';
+import { getWhatsAppUrl, WHATSAPP_CONFIG } from '../config/whatsapp';
+import { PhotoSlot } from './PhotoSlot';
+import { ArrowRight, MessageSquare } from 'lucide-react';
 
 export const Hero: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-white border-b border-slate-200 pt-10 pb-16 sm:pt-16 sm:pb-20">
+    <section id="inicio" className="bg-white border-b border-slate-200 pt-10 pb-14 sm:pt-16 sm:pb-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          {/* Left Text Column */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-700 bg-slate-100 px-3 py-1.5 rounded border border-slate-300">
-              <span className="w-2 h-2 rounded-full bg-[#0B132B]"></span>
-              Itajaí • Santa Catarina
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* Coluna Principal: Dor do comprador -> Solução -> Ação */}
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
+            <div className="space-y-5">
+              <p className="text-xs font-semibold tracking-wide text-[#1E3A5F]">
+                Uniformização Empresarial · São Vicente, Itajaí/SC · Envio para todo o Brasil
+              </p>
+
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-slate-950 tracking-tight leading-[1.12] text-balance">
+                Chega de atrasos, falta de padrão e retrabalho na hora de uniformizar ou repor peças da sua equipe.
+              </h1>
+
+              <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-2xl">
+                Empresas de limpeza, segurança, logística e indústria enfrentam fornecedores que atrasam entregas, fogem do padrão de cor e dificultam pedidos menores quando entra um novo funcionário.
+              </p>
+
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+                A <strong className="font-semibold text-slate-900">JOTI.style</strong> atua com foco em camisetas personalizadas para uniformização corporativa, estruturando modelos objetivos de estampa, grade adulta completa e referência organizada para facilitar suas futuras reposições.
+              </p>
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.12]">
-              Uniforme padronizado para sua equipe, com reposição rápida quando entra gente nova.
-            </h1>
+            <div className="space-y-6 pt-2">
+              <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
+                <a
+                  href="#simulador"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#0F172A] hover:bg-[#1E3A5F] rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <span>Simular orçamento</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-              Camisetas personalizadas com estampa profissional para terceirizadoras de limpeza, vigilância, logística e indústrias. Preço justo por quantidade, pedido mínimo de apenas 10 peças e agilidade no fechamento.
-            </p>
-
-            {/* CTAs in Black and Navy */}
-            <div className="pt-2 flex flex-col sm:flex-row gap-3.5 sm:items-center">
-              <a
-                href="#passo-a-passo"
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 text-sm font-bold text-white bg-slate-950 hover:bg-slate-900 rounded-xl transition-all shadow-md active:scale-98"
-              >
-                Como montar seu pedido
-                <ArrowDown className="w-4 h-4" />
-              </a>
-
-              <a
-                href={getWhatsAppUrl('Olá! Quero tirar dúvidas e orçar uniformes para minha empresa.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 text-sm font-bold text-[#0B132B] bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-xl transition-colors"
-              >
-                Falar com consultor no WhatsApp
-              </a>
-            </div>
-
-            {/* Buyer Benefits */}
-            <div className="pt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 border-t border-slate-100 text-xs text-slate-600 font-medium">
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#0B132B] shrink-0 stroke-[2.5]" />
-                <span>Pedido mínimo: <strong>10 peças</strong></span>
+                <a
+                  href={getWhatsAppUrl('Olá! Preciso de orçamento para uniformes empresariais e gostaria de falar com a equipe comercial da JOTI.style.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg transition-colors whitespace-nowrap"
+                >
+                  <MessageSquare className="w-4 h-4 text-[#1E3A5F]" />
+                  <span>Solicitar orçamento no WhatsApp</span>
+                </a>
               </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#0B132B] shrink-0 stroke-[2.5]" />
-                <span>Estampa inclusa no preço</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Check className="w-4 h-4 text-[#0B132B] shrink-0 stroke-[2.5]" />
-                <span>Logo salva para reposição</span>
+
+              <div className="pt-5 border-t border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
+                <span>2 modelos objetivos de estampa</span>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span>{WHATSAPP_CONFIG.averageLeadTime}</span>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span>Atendimento {WHATSAPP_CONFIG.serviceHours.toLowerCase()}</span>
               </div>
             </div>
           </div>
 
-          {/* Right Hero Image Card */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-2xl overflow-hidden bg-slate-100 border border-slate-300 shadow-lg">
-              <img
-                src={ASSETS.equipe}
-                alt="Equipe uniformizada profissional da JOTI.style"
-                className="w-full h-auto object-cover aspect-[4/3] block"
+          {/* Coluna Visual Preparada para Foto Real */}
+          <div className="lg:col-span-5 flex flex-col">
+            <div className="flex-1 flex flex-col justify-between border border-slate-200 rounded-xl overflow-hidden bg-slate-50">
+              <PhotoSlot
+                src="/images/hero/uniformizacao-equipe.webp"
+                alt="Equipe empresarial uniformizada com camisetas personalizadas JOTI.style"
+                aspectClass="aspect-[4/3] lg:flex-1"
+                title="Uniformização para equipes em operação"
+                specLabel="4:3 · Hero"
+                expectedPath="/public/images/hero/uniformizacao-equipe.webp"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent p-5 text-white">
-                <div className="text-[11px] uppercase tracking-wider font-bold text-slate-300">
-                  JOTI.style • Estamparia Corporativa
-                </div>
-                <div className="text-sm font-bold text-white mt-0.5">
-                  Identidade visual e seriedade para sua equipe em Itajaí
-                </div>
+              <div className="px-5 py-4 bg-[#0F172A] text-white space-y-1">
+                <p className="text-xs font-semibold text-white">
+                  Padronização visual contínua para empresas
+                </p>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Poliéster e algodão em 22 cores de catálogo, com grade adulta do P ao XGG.
+                </p>
               </div>
             </div>
           </div>

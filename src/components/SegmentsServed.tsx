@@ -6,7 +6,7 @@ export const SegmentsServed: React.FC = () => {
     {
       title: 'Terceirização & Facilities',
       subtitle: 'Limpeza, conservação e portaria',
-      desc: 'Alta rotatividade atendida com reposição rápida a partir de 10 peças.',
+      desc: 'Alta rotatividade atendida com reposição rápida a partir de 5 peças.',
       icon: Sparkles,
     },
     {

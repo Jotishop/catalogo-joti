@@ -16,7 +16,7 @@ export const Footer: React.FC = () => {
           <div className="md:col-span-5 space-y-4">
             <Logo variant="footer" light />
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm">
-              Empresa especializada em camisetas personalizadas para uniformização empresarial, com foco em padronização de equipes e facilidade para reposições.
+              Estamparia corporativa especializada em camisetas personalizadas para uniformização empresarial em Algodão e Poliéster, com pedido mínimo a partir de 5 peças.
             </p>
             <div className="space-y-1.5 text-xs text-slate-400 pt-1">
               <div className="flex items-center gap-2">
@@ -34,7 +34,7 @@ export const Footer: React.FC = () => {
           {/* Navegação */}
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs font-bold tracking-wide text-slate-400">
-              Catálogo e Simulação
+              Catálogo Corporativo
             </h4>
             <ul className="space-y-2 text-xs text-slate-300">
               <li>
@@ -49,22 +49,17 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <a href="#tecidos" className="hover:text-white transition-colors">
-                  Poliéster e Algodão
+                  Algodão e Poliéster
                 </a>
               </li>
               <li>
                 <a href="#cores" className="hover:text-white transition-colors">
-                  Cartela com 22 Cores
+                  Cartela de Cores
                 </a>
               </li>
               <li>
-                <a href="#precos" className="hover:text-white transition-colors">
-                  Tabela de Preços
-                </a>
-              </li>
-              <li>
-                <a href="#simulador" className="hover:text-white transition-colors font-semibold text-white">
-                  Simulador de Orçamento
+                <a href="#condicoes" className="hover:text-white transition-colors">
+                  Condições Comerciais
                 </a>
               </li>
               <li>
@@ -75,6 +70,11 @@ export const Footer: React.FC = () => {
               <li>
                 <a href="#reposicao" className="hover:text-white transition-colors">
                   Reposição de Uniformes
+                </a>
+              </li>
+              <li>
+                <a href="#galeria" className="hover:text-white transition-colors">
+                  Galeria Real
                 </a>
               </li>
               <li>
@@ -93,7 +93,9 @@ export const Footer: React.FC = () => {
 
             <div className="space-y-2.5 text-xs text-slate-300">
               <a
-                href={getWhatsAppUrl('Olá! Gostaria de falar com a equipe comercial da JOTI.style.')}
+                href={getWhatsAppUrl(
+                  'Olá! Gostaria de falar com a equipe comercial da JOTI.style.'
+                )}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 p-3 rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 transition-colors"

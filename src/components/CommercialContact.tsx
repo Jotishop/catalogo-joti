@@ -20,7 +20,7 @@ export const CommercialContact: React.FC = () => {
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Conte quantos colaboradores sua equipe possui, envie a logo e tire dúvidas sobre prazos, tecidos, frete e condições de pagamento diretamente com nossa equipe.
+              Conte quantos colaboradores sua equipe possui (mínimo de 5 peças), envie sua logo e tire dúvidas sobre prazos, tecidos, frete e condições comerciais diretamente com nossa equipe.
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row gap-3 sm:items-center">
@@ -36,10 +36,10 @@ export const CommercialContact: React.FC = () => {
               </a>
 
               <a
-                href="#simulador"
+                href="#cores"
                 className="inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm rounded-lg transition-colors whitespace-nowrap"
               >
-                <span>Voltar ao simulador</span>
+                <span>Ver cartela de cores</span>
               </a>
             </div>
 

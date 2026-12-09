@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   CATALOG_COLORS,
+  COMMERCIAL_RULES,
   FABRICS,
   FabricId,
   GarmentSize,
@@ -40,10 +41,10 @@ export const MonthlyReplenishment: React.FC = () => {
     'Olá! Gostaria de consultar uma reposição de uniformes para novos colaboradores:',
     `- Referência de Modelo: ${modelObj.name}`,
     `- Tecido: ${fabricObj.name}`,
-    `- Cor de catálogo: Cód. ${colorObj.code} (${colorObj.name})`,
+    `- Cor de catálogo: ${colorObj.isExtraCollection ? 'Acervo' : `Cód. ${colorObj.code}`} (${colorObj.name})`,
     `- Quantidade solicitada: ${totalDemoQty} peças (${demoGrade || 'grade a informar'})`,
     demoNote.trim() ? `- Observações: ${demoNote.trim()}` : '',
-    'Aguardo confirmação comercial sobre pedido mínimo, prazo e valores.',
+    `Aguardo retorno comercial (pedido mínimo padrão de ${COMMERCIAL_RULES.minimumOrderQty} peças).`,
   ]
     .filter(Boolean)
     .join('\n');
@@ -56,7 +57,6 @@ export const MonthlyReplenishment: React.FC = () => {
     <section id="reposicao" className="py-16 sm:py-24 bg-[#0F172A] text-white border-b border-slate-800">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Explicação B2B */}
           <div className="lg:col-span-5 space-y-5">
             <p className="text-xs font-semibold tracking-wide text-slate-400">
               Padronização e Continuidade
@@ -67,17 +67,17 @@ export const MonthlyReplenishment: React.FC = () => {
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Empresas de serviços, segurança, logística e indústria têm entrada constante de novos colaboradores. Na JOTI.style, organizamos a referência de modelo, tecido, cor e posicionamento de estampa para agilizar futuras reposições sem recomeçar o processo do zero.
+              Empresas de limpeza, segurança, logística e indústria têm entrada constante de novos colaboradores. Na JOTI.style, organizamos a referência de modelo, tecido, cor e posicionamento de estampa para agilizar futuras reposições sem recomeçar o pedido do zero.
             </p>
 
-            <ul className="space-y-3 pt-2 text-xs sm:text-sm text-slate-300 border-t border-slate-800">
+            <ul className="space-y-3 pt-3 text-xs sm:text-sm text-slate-300 border-t border-slate-800">
               <li>· Mesma referência de modelo e proporção da logo (10 × 10 cm / 25 × 17 cm).</li>
-              <li>· Continuidade na cor de catálogo e no tipo de malha selecionado.</li>
-              <li>· Solicitação prática direto com o atendimento comercial pelo WhatsApp.</li>
+              <li>· Continuidade na cor de catálogo e na escolha entre Algodão ou Poliéster.</li>
+              <li>· Solicitação prática a partir de {COMMERCIAL_RULES.minimumOrderQty} peças pelo WhatsApp.</li>
             </ul>
           </div>
 
-          {/* Demonstração Visual Meramente Ilustrativa */}
+          {/* Demonstração Visual Ilustrativa */}
           <div className="lg:col-span-7 bg-white text-slate-900 rounded-xl border border-slate-200 overflow-hidden">
             <div className="px-5 py-3.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-bold text-slate-900">
@@ -92,7 +92,7 @@ export const MonthlyReplenishment: React.FC = () => {
               <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 flex items-start gap-2.5 text-xs text-slate-600 leading-relaxed">
                 <Info className="w-4 h-4 text-[#1E3A5F] shrink-0 mt-0.5" />
                 <span>
-                  Este painel é uma <strong>demonstração ilustrativa</strong> de como uma empresa pode organizar modelo, tecido, cor, tamanhos e observações ao pedir novas peças ao nosso atendimento. Não representa um sistema automático ou área de cliente com histórico online.
+                  Este painel é uma <strong>demonstração visual ilustrativa</strong> de como uma empresa pode organizar modelo, tecido, cor, tamanhos e observações antes de enviar ao nosso atendimento. Não é um sistema de cliente com login ou histórico online automático.
                 </span>
               </div>
 
@@ -127,7 +127,7 @@ export const MonthlyReplenishment: React.FC = () => {
                   >
                     {FABRICS.map((f) => (
                       <option key={f.id} value={f.id}>
-                        {f.name}
+                        {f.id === 'algodao' ? 'Algodão' : 'Poliéster'}
                       </option>
                     ))}
                   </select>
@@ -145,7 +145,7 @@ export const MonthlyReplenishment: React.FC = () => {
                   >
                     {CATALOG_COLORS.map((c) => (
                       <option key={c.code} value={c.code}>
-                        Cód. {c.code} — {c.name}
+                        {c.isExtraCollection ? 'Acervo' : `Cód. ${c.code}`} — {c.name}
                       </option>
                     ))}
                   </select>
@@ -210,7 +210,7 @@ export const MonthlyReplenishment: React.FC = () => {
 
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200">
                 <span className="text-[11px] text-slate-500">
-                  Ao clicar, os dados preenchidos acima são enviados diretamente como mensagem para nosso WhatsApp comercial.
+                  Pedido mínimo padrão de {COMMERCIAL_RULES.minimumOrderQty} peças · Envia os dados direto ao WhatsApp.
                 </span>
                 <a
                   href={getWhatsAppUrl(whatsappDemoMsg)}

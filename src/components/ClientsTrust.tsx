@@ -22,7 +22,7 @@ export const ClientsTrust: React.FC = () => {
             Quem já uniformizou com a JOTI em Itajaí e região
           </h2>
           <p className="text-slate-600 text-sm sm:text-base mt-2">
-            Atendemos empresas terceirizadas, logísticas e industriais com equipes a partir de 10 peças e reposição rápida contínua.
+            Atendemos empresas terceirizadas, logísticas e industriais com equipes a partir de 5 peças e reposição rápida contínua.
           </p>
         </div>
 

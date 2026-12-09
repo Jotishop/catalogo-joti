@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FabricId, GarmentSize, ModelId } from './data/catalog';
+import { MotionConfig } from 'motion/react';
+import { FabricId, ModelId } from './data/catalog';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesAndApplications } from './components/ServicesAndApplications';
@@ -8,7 +9,6 @@ import { PrintModels } from './components/PrintModels';
 import { Fabrics } from './components/Fabrics';
 import { ColorPalette } from './components/ColorPalette';
 import { PricingTable } from './components/PricingTable';
-import { BudgetSimulator } from './components/BudgetSimulator';
 import { SizeGuide } from './components/SizeGuide';
 import { MonthlyReplenishment } from './components/MonthlyReplenishment';
 import { StepOverview } from './components/StepOverview';
@@ -17,141 +17,97 @@ import { Faq } from './components/Faq';
 import { CommercialContact } from './components/CommercialContact';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-
-const INITIAL_QUANTITIES: Record<GarmentSize, number> = {
-  P: 2,
-  M: 8,
-  G: 10,
-  GG: 5,
-  XGG: 0,
-};
+import { ImageLightbox, LightboxItem } from './components/ImageLightbox';
 
 export default function App() {
   const [selectedModel, setSelectedModel] = useState<ModelId>('m2');
   const [selectedFabric, setSelectedFabric] = useState<FabricId>('poliester');
   const [selectedColorCode, setSelectedColorCode] = useState<string>('15'); // Azul Marinho
-  const [quantities, setQuantities] = useState<Record<GarmentSize, number>>(INITIAL_QUANTITIES);
+  const [lightboxState, setLightboxState] = useState<{
+    items: LightboxItem[];
+    index: number;
+  } | null>(null);
 
-  const scrollToSimulator = () => {
-    const el = document.getElementById('simulador');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const handleSelectModelForSimulator = (model: ModelId) => {
-    setSelectedModel(model);
-    scrollToSimulator();
-  };
-
-  const handleSelectFabricForSimulator = (fabric: FabricId) => {
-    setSelectedFabric(fabric);
-    scrollToSimulator();
-  };
-
-  const handleSelectTierQty = (minQty: number) => {
-    // Ajusta a grade para atingir exatamente a faixa clicada mantendo distribuição prática
-    const baseG = Math.floor(minQty * 0.4);
-    const baseM = Math.floor(minQty * 0.35);
-    const baseGG = Math.floor(minQty * 0.15);
-    const baseP = Math.max(0, minQty - (baseG + baseM + baseGG));
-    setQuantities({
-      P: baseP,
-      M: baseM,
-      G: baseG,
-      GG: baseGG,
-      XGG: 0,
-    });
-    scrollToSimulator();
-  };
-
-  const handleChangeQuantity = (size: GarmentSize, nextQty: number) => {
-    setQuantities((prev) => ({
-      ...prev,
-      [size]: Math.max(0, nextQty),
-    }));
-  };
-
-  const handleResetQuantities = () => {
-    setQuantities({ P: 0, M: 0, G: 0, GG: 0, XGG: 0 });
+  const openLightbox = (items: LightboxItem[], startIndex = 0) => {
+    if (!items.length) return;
+    setLightboxState({ items, index: startIndex });
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans selection:bg-[#0F172A] selection:text-white relative">
-      {/* Navegação Principal */}
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans selection:bg-[#0F172A] selection:text-white relative">
+        <Navbar />
 
-      <main className="flex-1">
-        {/* 01. Primeira Dobra (Dores -> Solução -> Ação) */}
-        <Hero />
+        <main className="flex-1">
+          {/* 01. Primeira Dobra Comercial + Galeria Studio Real */}
+          <Hero onOpenLightbox={openLightbox} />
 
-        {/* 02. 4 Segmentos Prioritários */}
-        <ServicesAndApplications />
+          {/* 02. 4 Segmentos Prioritários com Fotos Reais */}
+          <ServicesAndApplications onOpenLightbox={openLightbox} />
 
-        {/* 03. Diferenciais de Fornecimento */}
-        <CompanyDifferentials />
+          {/* 03. Diferenciais de Fornecimento */}
+          <CompanyDifferentials />
 
-        {/* 04. Modelos Oficiais (Modelo 1 e Modelo 2) */}
-        <PrintModels
-          selectedModel={selectedModel}
-          onSelectModelForSimulator={handleSelectModelForSimulator}
+          {/* 04. Modelos Oficiais (Modelo 1 e Modelo 2) */}
+          <PrintModels
+            selectedModel={selectedModel}
+            selectedFabric={selectedFabric}
+            onSelectModel={setSelectedModel}
+            onSelectFabric={setSelectedFabric}
+            onOpenLightbox={openLightbox}
+          />
+
+          {/* 05. Tecidos (Algodão e Poliéster) e Acabamento */}
+          <Fabrics
+            selectedFabric={selectedFabric}
+            onSelectFabric={setSelectedFabric}
+            onOpenLightbox={openLightbox}
+          />
+
+          {/* 06. Cartela de 22 Cores com 34 Fotografias Reais */}
+          <ColorPalette
+            selectedColorCode={selectedColorCode}
+            selectedFabric={selectedFabric}
+            onSelectColor={setSelectedColorCode}
+            onSelectFabric={setSelectedFabric}
+            onOpenLightbox={openLightbox}
+          />
+
+          {/* 07. Condições Comerciais e Pedido Mínimo (5 peças) */}
+          <PricingTable />
+
+          {/* 08. Guia Oficial de Medidas (P ao XGG) + Infográfico 2K */}
+          <SizeGuide onOpenLightbox={openLightbox} />
+
+          {/* 09. Padronização e Demonstração Visual de Reposição */}
+          <MonthlyReplenishment />
+
+          {/* 10. Processo de Atendimento */}
+          <StepOverview />
+
+          {/* 11. Galeria Real Frente e Costas */}
+          <ShowcaseGallery onOpenLightbox={openLightbox} />
+
+          {/* 12. Perguntas Frequentes */}
+          <Faq />
+
+          {/* 13. Contato Comercial Direto WhatsApp */}
+          <CommercialContact />
+        </main>
+
+        <Footer />
+
+        <FloatingWhatsApp />
+
+        <ImageLightbox
+          items={lightboxState?.items ?? []}
+          activeIndex={lightboxState?.index ?? null}
+          onClose={() => setLightboxState(null)}
+          onChangeIndex={(nextIndex) =>
+            setLightboxState((prev) => (prev ? { ...prev, index: nextIndex } : null))
+          }
         />
-
-        {/* 05. Tecidos (Poliéster e Algodão) */}
-        <Fabrics
-          selectedFabric={selectedFabric}
-          onSelectFabricForSimulator={handleSelectFabricForSimulator}
-        />
-
-        {/* 06. Cartela de 22 Cores (Poliéster e Algodão) */}
-        <ColorPalette
-          selectedColorCode={selectedColorCode}
-          selectedFabric={selectedFabric}
-          onSelectColor={setSelectedColorCode}
-          onSelectFabric={setSelectedFabric}
-          onGoToSimulator={scrollToSimulator}
-        />
-
-        {/* 07. Tabela de Preços (Fonte Única) */}
-        <PricingTable onSelectTierQty={handleSelectTierQty} />
-
-        {/* 08. Simulador de Orçamento Online */}
-        <BudgetSimulator
-          selectedModel={selectedModel}
-          onChangeModel={setSelectedModel}
-          selectedFabric={selectedFabric}
-          onChangeFabric={setSelectedFabric}
-          selectedColorCode={selectedColorCode}
-          onChangeColorCode={setSelectedColorCode}
-          quantities={quantities}
-          onChangeQuantity={handleChangeQuantity}
-          onResetQuantities={handleResetQuantities}
-        />
-
-        {/* 09. Guia de Medidas (P ao XGG) */}
-        <SizeGuide />
-
-        {/* 10. Padronização e Demonstração Visual de Reposição */}
-        <MonthlyReplenishment />
-
-        {/* 11. Processo de Atendimento */}
-        <StepOverview />
-
-        {/* 12. Espaços Estruturados para Fotos Reais */}
-        <ShowcaseGallery />
-
-        {/* 13. Perguntas Frequentes */}
-        <Faq />
-
-        {/* 14. Contato Comercial */}
-        <CommercialContact />
-      </main>
-
-      {/* Rodapé Oficial */}
-      <Footer />
-
-      {/* Botão Discreto de WhatsApp */}
-      <FloatingWhatsApp />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

@@ -1,26 +1,28 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import { WHATSAPP_CONFIG } from '../config/whatsapp';
+import { COMMERCIAL_RULES } from '../data/catalog';
 
 export const CompanyDifferentials: React.FC = () => {
   const pillars = [
     {
       num: '01',
       title: 'Especialização em uniformes corporativos',
-      desc: 'Estrutura pensada para compras empresariais recorrentes, sem ruído de moda casual ou especificações confusas.',
+      desc: 'Estrutura planejada para compras empresariais recorrentes em Algodão e Poliéster, sem ruído de moda casual.',
     },
     {
       num: '02',
       title: 'Padronização clara entre pedidos',
-      desc: 'Dois modelos definidos (peito ou peito e costas), cartela de 22 cores e tabela adulta fixa para manter sua equipe uniforme.',
+      desc: 'Dois modelos definidos (peito ou peito e costas), cartela de 22 cores padrão e grade adulta fixa do P ao XGG.',
     },
     {
       num: '03',
-      title: 'Referência organizada para novas contratações',
-      desc: 'Quando um novo funcionário entra na equipe, sua empresa já tem o padrão de modelo, tecido e cor definido para agilizar a reposição.',
+      title: `Pedido mínimo acessível (${COMMERCIAL_RULES.minimumOrderQty} peças)`,
+      desc: 'A partir de 5 unidades já é possível montar a grade da equipe e manter o mesmo padrão ao contratar novos colaboradores.',
     },
     {
       num: '04',
-      title: 'Atendimento consultivo e alcance nacional',
+      title: 'Atendimento próximo e envio nacional',
       desc: `Equipe comercial disponível de ${WHATSAPP_CONFIG.serviceHours.toLowerCase()}, com base em ${WHATSAPP_CONFIG.fullLocation} e ${WHATSAPP_CONFIG.coverage.toLowerCase()}.`,
     },
   ];
@@ -38,9 +40,13 @@ export const CompanyDifferentials: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {pillars.map((item) => (
-            <div
+          {pillars.map((item, idx) => (
+            <motion.div
               key={item.num}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.25, delay: idx * 0.04 }}
               className="p-6 bg-slate-50 border border-slate-200 rounded-xl flex flex-col justify-between space-y-4"
             >
               <div className="space-y-2.5">
@@ -54,7 +60,7 @@ export const CompanyDifferentials: React.FC = () => {
                   {item.desc}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

@@ -1,29 +1,33 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Camera } from 'lucide-react';
+import { Camera, ZoomIn } from 'lucide-react';
 
 interface PhotoSlotProps {
   src: string;
   alt: string;
   aspectClass?: string;
+  fitMode?: 'contain' | 'cover';
   title: string;
   specLabel: string;
   expectedPath: string;
+  onZoom?: () => void;
   children?: React.ReactNode;
 }
 
 const FALLBACK_EXTENSIONS = ['.webp', '.jpg', '.jpeg', '.png'];
 
 /**
- * Componente preparado para receber as fotografias reais da JOTI.style em /public/images/...
- * Tenta automaticamente .webp, .jpg, .jpeg e .png antes de exibir o guia visual limpo.
+ * Exibe fotografias reais sem cortes (object-contain por padrão para preservar frente e costas das peças)
+ * e oferece botão opcional de ampliação.
  */
 export const PhotoSlot: React.FC<PhotoSlotProps> = ({
   src,
   alt,
-  aspectClass = 'aspect-[4/3]',
+  aspectClass = 'aspect-square',
+  fitMode = 'contain',
   title,
   specLabel,
   expectedPath,
+  onZoom,
   children,
 }) => {
   const candidates = useMemo(() => {
@@ -41,15 +45,31 @@ export const PhotoSlot: React.FC<PhotoSlotProps> = ({
   const activeSrc = candidateIdx < candidates.length ? candidates[candidateIdx] : null;
 
   return (
-    <div className={`relative w-full ${aspectClass} bg-slate-100 overflow-hidden`}>
+    <div className={`relative w-full ${aspectClass} bg-[#E6E8EB] overflow-hidden group`}>
       {activeSrc ? (
-        <img
-          src={activeSrc}
-          alt={alt}
-          referrerPolicy="no-referrer"
-          onError={() => setCandidateIdx((prev) => prev + 1)}
-          className="w-full h-full object-cover object-center block"
-        />
+        <>
+          <img
+            src={activeSrc}
+            alt={alt}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setCandidateIdx((prev) => prev + 1)}
+            className={`w-full h-full block transition-transform duration-300 ${
+              fitMode === 'contain' ? 'object-contain' : 'object-cover object-center'
+            }`}
+          />
+          {onZoom && (
+            <button
+              type="button"
+              onClick={onZoom}
+              aria-label={`Ampliar imagem: ${title}`}
+              className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-white/95 hover:bg-white text-slate-900 border border-slate-300 rounded-md text-[11px] font-semibold shadow-xs transition-colors cursor-pointer"
+            >
+              <ZoomIn className="w-3.5 h-3.5" />
+              <span>Ampliar</span>
+            </button>
+          )}
+        </>
       ) : (
         <div className="w-full h-full flex flex-col justify-between p-4 sm:p-5 bg-slate-50 text-slate-700 border border-dashed border-slate-300/90">
           <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500">

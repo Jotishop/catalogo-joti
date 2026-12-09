@@ -1,5 +1,6 @@
 import React from 'react';
 import { getWhatsAppUrl, WHATSAPP_CONFIG } from '../config/whatsapp';
+import { COMMERCIAL_RULES } from '../data/catalog';
 import { ArrowRight } from 'lucide-react';
 
 export const StepOverview: React.FC = () => {
@@ -7,26 +8,26 @@ export const StepOverview: React.FC = () => {
     {
       num: '01',
       title: 'Definição de modelo, tecido e cor',
-      desc: 'Escolha entre Modelo 1 ou 2, Poliéster ou Algodão e a cor dentre as 22 opções da cartela.',
+      desc: 'Escolha entre Modelo 1 ou 2, Algodão ou Poliéster e a cor dentre as opções da cartela.',
     },
     {
       num: '02',
-      title: 'Montagem da grade (P ao XGG)',
-      desc: 'Use o simulador acima para organizar as quantidades de cada tamanho para sua equipe.',
+      title: `Grade P ao XGG (mín. ${COMMERCIAL_RULES.minimumOrderQty} peças)`,
+      desc: `Organize as quantidades por tamanho conforme as necessidades da sua equipe, a partir de ${COMMERCIAL_RULES.minimumOrderQty} unidades.`,
     },
     {
       num: '03',
-      title: 'Envio da logo e validação comercial',
-      desc: 'Encaminhe sua arte pelo WhatsApp para conferirmos técnica, prazo, frete e condições de faturamento.',
+      title: 'Envio da logo e orçamento no WhatsApp',
+      desc: 'Encaminhe sua arte e quantidades pelo WhatsApp para conferirmos prazo, frete e proposta comercial.',
     },
     {
       num: '04',
       title: 'Aprovação do layout e produção',
-      desc: `Após a aprovação formal, iniciamos a produção. ${WHATSAPP_CONFIG.averageLeadTime}.`,
+      desc: `Após aprovação formal do layout digital, iniciamos a produção. ${WHATSAPP_CONFIG.averageLeadTime}.`,
     },
     {
       num: '05',
-      title: 'Entrega ou envio nacional',
+      title: 'Retirada ou envio nacional',
       desc: `Retirada em ${WHATSAPP_CONFIG.fullLocation} ou envio para empresas em todo o Brasil.`,
     },
   ];
@@ -76,7 +77,9 @@ export const StepOverview: React.FC = () => {
           </div>
 
           <a
-            href={getWhatsAppUrl('Olá! Gostaria de conversar sobre os prazos e condições para os uniformes da minha empresa.')}
+            href={getWhatsAppUrl(
+              'Olá! Gostaria de conversar sobre os prazos e condições para os uniformes da minha empresa.'
+            )}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3 bg-[#0F172A] hover:bg-[#1E3A5F] text-white font-semibold text-xs rounded-lg transition-colors whitespace-nowrap shrink-0"

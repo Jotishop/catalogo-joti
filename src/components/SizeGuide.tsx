@@ -1,5 +1,6 @@
 import React from 'react';
 import { SIZE_MEASUREMENTS } from '../data/catalog';
+import { PhotoSlot } from './PhotoSlot';
 import { AlertCircle } from 'lucide-react';
 
 export const SizeGuide: React.FC = () => {
@@ -19,17 +20,24 @@ export const SizeGuide: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Diagrama Técnico Vetorial */}
+          {/* Espaço conectado à pasta /public/images/medidas/ com diagrama técnico como fallback */}
           <div className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-6 flex flex-col items-center">
             <div className="flex items-center justify-between w-full mb-3 text-xs">
               <span className="font-semibold text-slate-900">Gabarito técnico</span>
               <span className="text-slate-500">Peça plana em superfície reta</span>
             </div>
 
-            <div className="relative w-full aspect-[4/4.2] rounded-lg bg-slate-50 border border-slate-200 p-4 flex items-center justify-center">
+            <PhotoSlot
+              src="/images/medidas/tabela-medidas.webp"
+              alt="Guia visual de medidas e tamanhos das camisetas JOTI.style"
+              aspectClass="aspect-[4/4.2] rounded-lg border border-slate-200"
+              title="Guia de Medidas"
+              specLabel="Medidas · P ao XGG"
+              expectedPath="/public/images/medidas/tabela-medidas.png"
+            >
               <svg
                 viewBox="0 0 460 480"
-                className="w-full h-full max-h-[360px]"
+                className="w-full h-full max-h-[320px]"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 aria-label="Diagrama técnico mostrando Altura A do ombro até a barra e Largura B de cava a cava"
@@ -119,7 +127,7 @@ export const SizeGuide: React.FC = () => {
                   </text>
                 </g>
               </svg>
-            </div>
+            </PhotoSlot>
 
             <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 w-full text-xs">
               <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700">

@@ -26,3 +26,6 @@ Substitua ou adicione as fotografias reais da JOTI.style respeitando os caminhos
 - `/images/galeria/exemplo-02.webp`
 - `/images/galeria/exemplo-03.webp`
 - `/images/galeria/exemplo-04.webp`
+
+## Guia de Medidas / Tamanhos (Proporção 4:4 ou 1:1)
+- `/images/medidas/tabela-medidas.webp` (aceita `.png`, `.jpg`, `.jpeg` ou `.webp`)
